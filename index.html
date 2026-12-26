@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow AI Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- =====================================
+         SIDEBAR
+    ====================================== -->
+
+    <aside class="sidebar">
+
+        <h2>🚀 TaskFlow AI</h2>
+
+        <nav>
+
+            <a href="#" class="active"
+               onclick="showPage('dashboard', this); return false;">
+                ⌂ Dashboard
+            </a>
+
+            <a href="#"
+               onclick="showPage('assistant', this); return false;">
+                ✧ AI Assistant
+            </a>
+
+            <a href="#"
+               onclick="showPage('tasks', this); return false;">
+                ☑ Tasks
+            </a>
+
+            <a href="#"
+               onclick="showPage('analytics', this); return false;">
+                ▥ Analytics
+            </a>
+
+            <a href="#"
+               onclick="showPage('profile', this); return false;">
+                ♙ Profile & Settings
+            </a>
+
+        </nav>
+
+        <!-- UPGRADE -->
+
+        <div class="upgrade">
+
+            <h3>🚀 Upgrade to Pro</h3>
+
+            <p>Unlock more features!</p>
+
+            <button onclick="showUpgrade()">
+                Upgrade
+            </button>
+
+        </div>
+
+        <!-- BOTTOM MENU -->
+
+        <div class="bottom-menu">
+
+            <a href="#"
+               onclick="showPage('settings', this); return false;">
+                ⚙ Settings
+            </a>
+
+            <a href="#"
+               onclick="showPage('support', this); return false;">
+                ⓘ Support
+            </a>
+
+            <a href="#"
+               onclick="logout(); return false;">
+                ⇥ Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <input
+                type="text"
+                id="globalSearch"
+                placeholder="🔍 Search anything....."
+            >
+
+            <span
+                id="notificationBell"
+                onclick="showNotifications()"
+                style="cursor:pointer;"
+                title="Notifications"
+            >
+                🔔
+            </span>
+
+            <span>👩</span>
+
+        </div>
+
+
+        <!-- =====================================
+             PAGE CONTENT
+        ====================================== -->
+
+        <div id="pageContent">
+
+            <!-- DASHBOARD -->
+
+            <header class="page-heading">
+
+                <h1>Dashboard</h1>
+
+                <p>
+                    Welcome back! Here's your productivity overview.
+                </p>
+
+            </header>
+
+
+            <!-- DASHBOARD STATS -->
+
+            <section class="stats">
+
+                <div class="stat-card purple">
+
+                    <h3>✔ Total Tasks</h3>
+
+                    <h2 id="dashboardTotal">0</h2>
+
+                </div>
+
+
+                <div class="stat-card green">
+
+                    <h3>✔ Completed</h3>
+
+                    <h2 id="dashboardCompleted">0</h2>
+
+                </div>
+
+
+                <div class="stat-card orange">
+
+                    <h3>◷ Pending</h3>
+
+                    <h2 id="dashboardPending">0</h2>
+
+                </div>
+
+
+                <div class="stat-card blue">
+
+                    <h3>▥ Productivity</h3>
+
+                    <h2 id="dashboardProductivity">0%</h2>
+
+                </div>
+
+            </section>
+
+
+            <!-- DASHBOARD GRID -->
+
+            <section class="dashboard-grid">
+
+                <!-- PRODUCTIVITY CHART -->
+
+                <div class="chart-card">
+
+                    <h2>Productivity Overview</h2>
+
+                    <p>This week</p>
+
+                    <div style="
+                        display:flex;
+                        align-items:stretch;
+                        gap:12px;
+                        margin-top:20px;
+                    ">
+
+                        <!-- CHART NUMBERS -->
+
+                        <div style="
+                            width:25px;
+                            height:170px;
+                            display:flex;
+                            flex-direction:column;
+                            justify-content:space-between;
+                            color:#85869a;
+                            font-size:12px;
+                            text-align:right;
+                        ">
+
+                            <span>10</span>
+                            <span>5</span>
+                            <span>0</span>
+
+                        </div>
+
+
+                        <!-- CHART BARS -->
+
+                        <div class="chart"
+                             style="flex:1; margin-top:0;">
+
+                            <div style="height:30%"></div>
+                            <div style="height:50%"></div>
+                            <div style="height:45%"></div>
+                            <div style="height:65%"></div>
+                            <div style="height:60%"></div>
+                            <div style="height:80%"></div>
+                            <div style="height:75%"></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WEEK DAYS -->
+
+                    <div class="days" style="margin-left:37px;">
+
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                        <span>Sun</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- AI ASSISTANT CARD -->
+
+                <div class="ai-card">
+
+                    <h2>AI Assistant</h2>
+
+                    <p>Ask anything about your task...</p>
+
+                    <input
+                        type="text"
+                        id="dashboardAIInput"
+                        placeholder="Type your question...."
+                        maxlength="4000"
+                    >
+
+                    <button onclick="sendDashboardAIMessage()">
+                        ➤
+                    </button>
+
+                    <p id="dashboardAIResponse"></p>
+
+                </div>
+
+            </section>
+
+
+            <!-- RECENT TASKS -->
+
+            <section class="recent-card">
+
+                <h2>☷ Recent Tasks</h2>
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Task</th>
+                            <th>Status</th>
+                            <th>Due Date</th>
+                            <th>Priority</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="recentTasks">
+
+                    </tbody>
+
+                </table>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =====================================
+     JAVASCRIPT
+====================================== -->
+
+<script src="script.js"></script>
+
+</body>
+</html>
